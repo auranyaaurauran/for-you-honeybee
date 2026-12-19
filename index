@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Bouquet & Postcard For You</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Reenie+Beanie&family=Quicksand:wght@400;500;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fcf6f4;
+            font-family: 'Quicksand', sans-serif;
+            color: #4a3e3d;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Kelopak bunga berjatuhan */
+        .petal {
+            position: absolute;
+            top: -20px;
+            pointer-events: none;
+            background: rgba(255, 182, 193, 0.7);
+            border-radius: 150% 0 150% 150%;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container utama */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            z-index: 2;
+            padding-bottom: 40px;
+        }
+
+        /* Musik Player */
+        .music-bar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            border: 1px solid #f2d5cd;
+            border-radius: 30px;
+            padding: 10px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(220, 175, 165, 0.15);
+            font-size: 13px;
+            font-weight: 500;
+            color: #70554f;
+        }
+
+        .music-btn {
+            background: #b8867a;
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .music-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Header */
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 26px;
+            color: #8c5b52;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #9e7f78;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Buket Bunga */
+        .bouquet-wrapper {
+            margin-bottom: 24px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .bouquet-img {
+            width: 220px;
+            height: auto;
+            filter: drop-shadow(0 8px 16px rgba(160, 100, 90, 0.15));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Info teks di atas postcard */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #614641;
+            margin-bottom: 12px;
+        }
+
+        /* Postcard 3D Flip */
+        .flip-container {
+            perspective: 1000px;
+            width: 100%;
+            height: 250px;
+            margin: 0 auto 20px auto;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 25px rgba(160, 100, 90, 0.12);
+            border-radius: 12px;
+        }
+
+        .flip-container.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #f0e2dd;
+            background: #fbf6f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Tampak Depan Postcard */
+        .card-front {
+            background-image: radial-gradient(#faf3ec 60%, #f6ebe1 100%);
+        }
+
+        .postcard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 5px;
+        }
+
+        .postcard-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #8c7670;
+            text-transform: uppercase;
+        }
+
+        .stamp-box {
+            width: 50px;
+            height: 60px;
+            border: 2px dashed #b8867a;
+            border-radius: 4px;
+            background: #fff;
+            padding: 3px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #b8867a;
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.05);
+        }
+
+        .stamp-box .stamp-icon {
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .postcard-body {
+            display: grid;
+            grid-template-columns: 1fr 1px 1.2fr;
+            gap: 12px;
+            flex-grow: 1;
+            align-items: center;
+        }
+
+        .postcard-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .postcard-flower {
+            font-size: 40px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+        }
+
+        .divider-line {
+            background-color: #d9c5bf;
+            height: 80%;
+            align-self: center;
+        }
+
+        .postcard-right {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .postcard-to {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 13px;
+            color: #8c7670;
+        }
+
+        .address-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .line {
+            border-bottom: 1px solid #d9c5bf;
+            height: 12px;
+        }
+
+        .postcard-footer {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 20px;
+            color: #70554f;
+            text-align: right;
+            margin-top: auto;
+        }
+
+        /* Tampak Belakang Postcard (Isi Pesan) */
+        .card-back {
+            transform: rotateY(180deg);
+            background-color: #fbf6f0;
+            box-shadow: inset 0 0 20px rgba(184, 134, 122, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px;
+            text-align: left;
+        }
+
+        .card-back-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #a0827b;
+            border-bottom: 1px solid #e8dad5;
+            padding-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .card-back-content {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4a3834;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .card-back-signature {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 24px;
+            color: #8c5b52;
+            text-align: right;
+            margin-top: 4px;
+        }
+
+        /* Petunjuk klik */
+        .flip-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #a3827a;
+            cursor: pointer;
+            background: rgba(245, 230, 225, 0.6);
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-flex;
+            margin-top: 5px;
+        }
+
+        .flip-hint svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* Tombol share / save */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .action-btn {
+            background: #fff;
+            border: 1px solid #e6ceca;
+            color: #7a5c55;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 10px rgba(220, 175, 165, 0.1);
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+            background: #fbf4f2;
+        }
+
+        .action-btn.primary {
+            background: #b8867a;
+            border-color: #b8867a;
+            color: white;
+            box-shadow: 0 4px 12px rgba(184, 134, 122, 0.3);
+        }
+
+        .action-btn.primary:active {
+            background: #a37367;
+        }
+
+        .footer-credit {
+            font-size: 10px;
+            color: #bfa39d;
+            margin-top: 25px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" src="always-loved-you.mp3" loop></audio>
+
+    <div class="container">
+        
+        <!-- Pemutar Musik -->
+        <div class="music-bar">
+            <button class="music-btn" id="music-toggle">▶</button>
+            <span id="music-status">Putar musik ♫</span>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <h1>A bouquet for you!</h1>
+            <p>made with love for my favorite person</p>
+        </div>
+
+        <!-- Buket Bunga -->
+        <div class="bouquet-wrapper">
+            <!-- Ilustrasi Buket Bunga Cantik (SVG inline agar ringan, tajam, & estetik) -->
+            <svg class="bouquet-img" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Daun-daun latar -->
+                <path d="M70 120 C50 90, 60 60, 85 55 C95 75, 80 100, 70 120 Z" fill="#4B6E40" opacity="0.8"/>
+                <path d="M130 120 C150 90, 140 60, 115 55 C105 75, 120 100, 130 120 Z" fill="#4B6E40" opacity="0.8"/>
+                <path d="M100 110 C80 70, 95 40, 110 35 C115 65, 110 90, 100 110 Z" fill="#3D5B33"/>
+                <path d="M100 115 C110 80, 125 50, 120 40 C105 55, 95 85, 100 115 Z" fill="#58814C"/>
+                <!-- Daun kiri kanan -->
+                <path d="M50 140 C20 120, 35 90, 55 95 C65 110, 60 130, 50 140 Z" fill="#58814C"/>
+                <path d="M150 140 C180 120, 165 90, 145 95 C135 110, 140 130, 150 140 Z" fill="#58814C"/>
+                <!-- Tangkai-tangkai bunga -->
+                <path d="M95 140 L80 210 M105 140 L115 210 M100 135 L98 215" stroke="#3D5B33" stroke-width="3" stroke-linecap="round"/>
+                <!-- Pita pembungkus -->
+                <path d="M75 175 C85 170, 115 170, 125 175 L115 190 C105 186, 95 186, 85 190 Z" fill="#E8C3B9" stroke="#C4968B" stroke-width="1"/>
+                <path d="M100 182 C88 175, 80 190, 92 195 C100 182, 108 190, 100 195" fill="#E8C3B9" stroke="#C4968B" stroke-width="1"/>
+                <!-- Bunga Tulip tengah -->
+                <circle cx="100" cy="115" r="28" fill="#F4A79D"/>
+                <path d="M100 85 C85 95, 80 125, 100 135 C115 125, 115 95, 100 85 Z" fill="#E87A75"/>
+                <path d="M88 95 C75 105, 80 125, 100 135 C90 120, 85 105, 88 95 Z" fill="#F08E88"/>
+                <path d="M112 95 C125 105, 120 125, 100 135 C110 120, 115 105, 112 95 Z" fill="#F08E88"/>
+                <!-- Bunga Mawar kiri -->
+                <circle cx="68" cy="122" r="22" fill="#E8A3B1"/>
+                <circle cx="68" cy="122" r="14" fill="#D67B91"/>
+                <circle cx="68" cy="122" r="7" fill="#B8516B"/>
+                <!-- Bunga Mawar kanan -->
+                <circle cx="132" cy="122" r="22" fill="#E8A3B1"/>
+                <circle cx="132" cy="122" r="14" fill="#D67B91"/>
+                <circle cx="132" cy="122" r="7" fill="#B8516B"/>
+                <!-- Daisy putih kecil -->
+                <circle cx="100" cy="142" r="12" fill="#FFF"/>
+                <circle cx="100" cy="142" r="4" fill="#E5B25D"/>
+                <circle cx="68" cy="150" r="10" fill="#FFF"/>
+                <circle cx="68" cy="150" r="3" fill="#E5B25D"/>
+                <circle cx="132" cy="150" r="10" fill="#FFF"/>
+                <circle cx="132" cy="150" r="3" fill="#E5B25D"/>
+                <!-- Bunga kuning kecil aksen -->
+                <circle cx="85" cy="90" r="7" fill="#F2D16B"/>
+                <circle cx="115" cy="90" r="7" fill="#F2D16B"/>
+            </svg>
+        </div>
+
+        <div class="section-title">Design your postcard</div>
+
+        <!-- Postcard 3D Flip -->
+        <div class="flip-container" id="postcard">
+            <div class="card-inner">
+                
+                <!-- TAMPAK DEPAN (Postcard) -->
+                <div class="card-face card-front">
+                    <div class="postcard-header">
+                        <span class="postcard-title">POSTCARD</span>
+                        <div class="stamp-box">
+                            <span class="stamp-icon">🌸</span>
+                            <span>LOVE</span>
+                        </div>
+                    </div>
+                    <div class="postcard-body">
+                        <div class="postcard-left">
+                            <!-- Ilustrasi bunga di kartu -->
+                            <div class="postcard-flower">💐</div>
+                        </div>
+                        <div class="divider-line"></div>
+                        <div class="postcard-right">
+                            <span class="postcard-to">to: my beloved bf</span>
+                            <div class="address-lines">
+                                <div class="line"></div>
+                                <div class="line"></div>
+                                <div class="line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="postcard-footer">
+                        from: nita ♡
+                    </div>
+                </div>
+
+                <!-- TAMPAK BELAKANG (Isi Surat) -->
+                <div class="card-face card-back">
+                    <div class="card-back-header">A letter from my heart</div>
+                    <div class="card-back-content">
+                        "Thank you for always being my safe place. You truly make my world a better place just by being in it. I love you more than words can say, and I'm so lucky to have you in my life."
+                    </div>
+                    <div class="card-back-signature">
+                        With love, nita ♡
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Petunjuk Klik -->
+        <div class="flip-hint" id="flip-btn">
+            <svg viewBox="0 0 24 24"><path d="M19 8l-4 4h3c0 3.31-2.69 6-6 6-1.01 0-1.97-.25-2.8-.7l-1.46 1.46C8.97 19.54 10.43 20 12 20c4.42 0 8-3.58 8-8h3l-4-4zM6 12c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46C15.03 4.46 13.57 4 12 4c-4.42 0-8 3.58-8 8H1l4 4 4-4H6z"/></svg>
+            <span>Ketuk kartu untuk membalik / membaca</span>
+        </div>
+
+        <!-- Tombol Tambahan -->
+        <div class="btn-group">
+            <button class="action-btn primary" onclick="document.getElementById('postcard').classList.toggle('flipped')">Balik Kartu ✨</button>
+        </div>
+
+        <div class="footer-credit">
+            Designed with love • Created for you
+        </div>
+    </div>
+
+    <script>
+        // Interaksi Balik Kartu
+        const postcard = document.getElementById('postcard');
+        const flipBtn = document.getElementById('flip-btn');
+
+        function toggleFlip() {
+            postcard.classList.toggle('flipped');
+        }
+
+        postcard.addEventListener('click', toggleFlip);
+        flipBtn.addEventListener('click', toggleFlip);
+
+        // Kontrol Musik
+        const audio = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+        const musicStatus = document.getElementById('music-status');
+
+        musicBtn.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.textContent = '⏸';
+                musicStatus.textContent = "Playing: always loved you ♪";
+            } else {
+                audio.pause();
+                musicBtn.textContent = '▶';
+                musicStatus.textContent = "Musik dijeda";
+            }
+        });
+
+        // Efek Kelopak Gugur
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            const size = Math.random() * 8 + 8 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 4 + 4 + 's';
+            petal.style.opacity = Math.random() * 0.6 + 0.3;
+            
+            document.body.appendChild(petal);
+            
+            setTimeout(() => {
+                petal.remove();
+            }, 8000);
+        }
+
+        setInterval(createPetal, 400);
+    </script>
+</body>
+</html>
