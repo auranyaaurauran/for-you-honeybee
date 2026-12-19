@@ -539,7 +539,7 @@
             if (audio.paused) {
                 audio.play();
                 musicBtn.textContent = '⏸';
-                musicStatus.textContent = "Playing: always loved you ♪";
+                musicStatus.textContent = "Playing: Sabda Cinta ♪";
             } else {
                 audio.pause();
                 musicBtn.textContent = '▶';
